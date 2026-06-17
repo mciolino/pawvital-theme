@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "product_main": {
+      "type": "product-main",
+      "settings": {}
+    },
+    "related_products": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "You Might Also Like",
+        "subtitle": "",
+        "products_to_show": 4,
+        "show_view_all": false
+      }
+    }
+  },
+  "order": ["product_main", "related_products"]
+}

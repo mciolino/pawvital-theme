@@ -1,0 +1,49 @@
+<section class="pv-trust-bar" {{ section.shopify_attributes }}>
+  <div class="pv-container">
+    <ul class="pv-trust-bar__list">
+      {%- for block in section.blocks -%}
+        <li class="pv-trust-bar__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != blank -%}
+            <span class="pv-trust-bar__icon" aria-hidden="true">{{ block.settings.icon }}</span>
+          {%- endif -%}
+          <div>
+            <strong class="pv-trust-bar__title">{{ block.settings.title }}</strong>
+            {%- if block.settings.subtitle != blank -%}
+              <span class="pv-trust-bar__subtitle">{{ block.settings.subtitle }}</span>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust Bar",
+  "max_blocks": 5,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Trust item",
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Emoji icon", "default": "🚚" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Free Shipping" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "On orders over $49" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Bar",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "🚚", "title": "Free Shipping", "subtitle": "On orders over $49" } },
+        { "type": "item", "settings": { "icon": "🐾", "title": "Vet-Approved", "subtitle": "All products tested" } },
+        { "type": "item", "settings": { "icon": "⭐", "title": "10,000+ Happy Pets", "subtitle": "Verified reviews" } },
+        { "type": "item", "settings": { "icon": "🔄", "title": "30-Day Returns", "subtitle": "Risk-free guarantee" } },
+        { "type": "item", "settings": { "icon": "💬", "title": "24/7 Support", "subtitle": "Real pet lovers" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

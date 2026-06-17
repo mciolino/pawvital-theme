@@ -1,0 +1,64 @@
+<section class="pv-cat-grid pv-section" {{ section.shopify_attributes }}>
+  <div class="pv-container">
+    <div class="pv-section-header">
+      <h2 class="pv-section-title">{{ section.settings.title }}</h2>
+    </div>
+    <div class="pv-cat-grid__grid">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.link }}" class="pv-cat-card" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <div class="pv-cat-card__img-wrap">
+              <img src="{{ block.settings.image | image_url: width: 600 }}"
+                   alt="{{ block.settings.title | escape }}"
+                   width="600" height="600" loading="lazy"
+                   class="pv-cat-card__img">
+            </div>
+          {%- else -%}
+            <div class="pv-cat-card__img-wrap pv-cat-card__img-wrap--placeholder">
+              {{ 'collection-1' | placeholder_svg_tag: 'pv-cat-card__placeholder' }}
+            </div>
+          {%- endif -%}
+          <div class="pv-cat-card__label">
+            <span class="pv-cat-card__title">{{ block.settings.title }}</span>
+            {%- if block.settings.subtitle != blank -%}
+              <span class="pv-cat-card__subtitle">{{ block.settings.subtitle }}</span>
+            {%- endif -%}
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category Grid",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "title", "default": "Shop by Need", "label": "Section title" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Hydration" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Smart fountains" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Grid",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Hydration", "subtitle": "Smart fountains", "link": "/collections/hydration" } },
+        { "type": "category", "settings": { "title": "Sleep & Rest", "subtitle": "Orthopedic beds", "link": "/collections/sleep" } },
+        { "type": "category", "settings": { "title": "Calming", "subtitle": "Anxiety relief", "link": "/collections/calming" } },
+        { "type": "category", "settings": { "title": "Supplements", "subtitle": "Daily wellness", "link": "/collections/supplements" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

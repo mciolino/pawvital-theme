@@ -1,0 +1,77 @@
+<section class="pv-testimonials pv-section" {{ section.shopify_attributes }}>
+  <div class="pv-container">
+    <div class="pv-section-header">
+      <h2 class="pv-section-title">{{ section.settings.title }}</h2>
+    </div>
+
+    <div class="pv-testimonials__track" id="pv-testimonials-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        <div class="pv-testimonial-card" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <div class="pv-testimonial-card__img-wrap">
+              <img src="{{ block.settings.image | image_url: width: 600 }}"
+                   alt="{{ block.settings.author | escape }}"
+                   width="600" height="400" loading="lazy"
+                   class="pv-testimonial-card__img">
+              <div class="pv-testimonial-card__overlay"></div>
+            </div>
+          {%- endif -%}
+          <div class="pv-testimonial-card__body">
+            <div class="pv-stars">⭐⭐⭐⭐⭐</div>
+            <blockquote class="pv-testimonial-card__quote">
+              "{{ block.settings.quote }}"
+            </blockquote>
+            <cite class="pv-testimonial-card__author">
+              — {{ block.settings.author }}
+              {%- if block.settings.product != blank -%}
+                <span class="pv-testimonial-card__product"> | {{ block.settings.product }}</span>
+              {%- endif -%}
+            </cite>
+            {%- if block.settings.btn_text != blank -%}
+              <a href="{{ block.settings.btn_url }}" class="pv-btn pv-btn--sm pv-btn--primary">{{ block.settings.btn_text }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="pv-testimonials__nav">
+      <button class="pv-testimonials__arrow pv-testimonials__arrow--prev" aria-label="Previous">&#8592;</button>
+      <button class="pv-testimonials__arrow pv-testimonials__arrow--next" aria-label="Next">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Social Proof Slider",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "title", "default": "What Pet Parents Are Saying", "label": "Section title" }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Background image" },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Game changer for my senior dog." },
+        { "type": "text", "id": "author", "label": "Author name", "default": "Sarah M., Verified Buyer" },
+        { "type": "text", "id": "product", "label": "Product name", "default": "Orthopedic Dog Bed" },
+        { "type": "text", "id": "btn_text", "label": "Button text", "default": "Shop Dog Beds $69" },
+        { "type": "url", "id": "btn_url", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Social Proof Slider",
+      "blocks": [
+        { "type": "testimonial", "settings": { "quote": "Game changer for my senior dog. He sleeps through the night now.", "author": "Sarah M., Verified Buyer", "product": "Orthopedic Dog Bed", "btn_text": "Shop Dog Beds $69", "btn_url": "/products/orthopedic-memory-foam-dog-bed" } },
+        { "type": "testimonial", "settings": { "quote": "Zero anxiety during storms now. My rescue pup is finally calm.", "author": "James T., Verified Buyer", "product": "Calming Anxiety Wrap", "btn_text": "Shop Calming $39", "btn_url": "/products/calming-anxiety-wrap-for-dogs" } },
+        { "type": "testimonial", "settings": { "quote": "The fountain was so easy to set up and my dog drinks so much more water now.", "author": "Maya R., Verified Buyer", "product": "Smart Pet Water Fountain", "btn_text": "Shop Fountain $49", "btn_url": "/products/smart-pet-water-fountain" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

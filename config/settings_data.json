@@ -1,0 +1,10 @@
+{
+  "current": {
+    "color_primary": "#6B8F6E",
+    "color_accent":  "#C9A84C",
+    "color_bg":      "#FAF7F2",
+    "color_text":    "#2E2E2E",
+    "cart_type":     "page"
+  },
+  "presets": {}
+}

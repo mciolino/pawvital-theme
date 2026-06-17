@@ -1,0 +1,139 @@
+{%- assign autoplay_ms = section.settings.autoplay_speed | times: 1000 -%}
+
+<section class="pv-hero-slider" id="pv-hero-{{ section.id }}"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-speed="{{ autoplay_ms }}"
+  data-transition="{{ section.settings.transition }}">
+
+  <div class="pv-hero-slider__track" role="list">
+    {%- for block in section.blocks -%}
+      {%- assign img = block.settings.background_image -%}
+      <div class="pv-hero-slider__slide{% if forloop.first %} is-active{% endif %}"
+           role="listitem"
+           data-index="{{ forloop.index0 }}"
+           {{ block.shopify_attributes }}>
+
+        <!-- Background -->
+        <div class="pv-hero-slider__bg">
+          {%- if img != blank -%}
+            <img src="{{ img | image_url: width: 1920 }}"
+                 srcset="{{ img | image_url: width: 768 }} 768w,
+                         {{ img | image_url: width: 1200 }} 1200w,
+                         {{ img | image_url: width: 1920 }} 1920w"
+                 sizes="100vw"
+                 alt="{{ block.settings.headline | strip_html | escape }}"
+                 class="pv-hero-slider__img pv-kb"
+                 loading="{{ forloop.first | iif: 'eager', 'lazy' }}"
+                 width="1920" height="620">
+          {%- else -%}
+            <div class="pv-hero-slider__placeholder-bg"></div>
+          {%- endif -%}
+          <div class="pv-hero-slider__overlay" style="--overlay-opacity:{{ block.settings.overlay_opacity | divided_by: 100.0 }}"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="pv-hero-slider__content pv-container">
+          <div class="pv-hero-slider__text pv-slide-in">
+
+            {%- if block.settings.eyebrow != blank -%}
+              <p class="pv-hero-slider__eyebrow">{{ block.settings.eyebrow }}</p>
+            {%- endif -%}
+
+            {%- if block.settings.headline != blank -%}
+              <h2 class="pv-hero-slider__headline">{{ block.settings.headline }}</h2>
+            {%- endif -%}
+
+            {%- if block.settings.subheadline != blank -%}
+              <p class="pv-hero-slider__sub">{{ block.settings.subheadline }}</p>
+            {%- endif -%}
+
+            <div class="pv-hero-slider__btns">
+              {%- if block.settings.btn1_text != blank -%}
+                <a href="{{ block.settings.btn1_url }}" class="pv-btn pv-btn--primary">
+                  {{ block.settings.btn1_text }}
+                </a>
+              {%- endif -%}
+              {%- if block.settings.btn2_text != blank -%}
+                <a href="{{ block.settings.btn2_url }}" class="pv-btn pv-btn--ghost">
+                  {{ block.settings.btn2_text }}
+                </a>
+              {%- endif -%}
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <!-- Arrows -->
+  {%- if section.blocks.size > 1 -%}
+    <button class="pv-hero-slider__arrow pv-hero-slider__arrow--prev" aria-label="Previous slide">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="pv-hero-slider__arrow pv-hero-slider__arrow--next" aria-label="Next slide">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <!-- Bullets -->
+    <div class="pv-hero-slider__bullets" role="tablist" aria-label="Slide navigation">
+      {%- for block in section.blocks -%}
+        <button class="pv-hero-slider__bullet{% if forloop.first %} is-active{% endif %}"
+                role="tab"
+                aria-label="Go to slide {{ forloop.index }}"
+                aria-selected="{{ forloop.first }}"
+                data-target="{{ forloop.index0 }}"></button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+</section>
+
+{% schema %}
+{
+  "name": "Hero Slider",
+  "tag": "section",
+  "class": "pv-section-hero",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "checkbox", "id": "autoplay", "default": true, "label": "Auto-rotate slides" },
+    { "type": "range", "id": "autoplay_speed", "min": 3, "max": 12, "step": 1, "default": 7, "label": "Auto-rotate speed (seconds)" },
+    { "type": "select", "id": "transition", "default": "fade", "label": "Slide transition",
+      "options": [
+        { "value": "fade", "label": "Fade" },
+        { "value": "slide", "label": "Slide" },
+        { "value": "zoom", "label": "Zoom out" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "background_image", "label": "Background image" },
+        { "type": "range", "id": "overlay_opacity", "min": 0, "max": 80, "step": 5, "default": 40, "label": "Dark overlay opacity (%)" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "NEW ARRIVAL" },
+        { "type": "textarea", "id": "headline", "label": "Headline", "default": "Pet Wellness,<br>Made Simple." },
+        { "type": "text", "id": "subheadline", "label": "Subheadline", "default": "Smart essentials for calmer, healthier, happier pets." },
+        { "type": "text", "id": "btn1_text", "label": "Button 1 text", "default": "Shop Best Sellers" },
+        { "type": "url", "id": "btn1_url", "label": "Button 1 link" },
+        { "type": "text", "id": "btn2_text", "label": "Button 2 text", "default": "Explore All" },
+        { "type": "url", "id": "btn2_url", "label": "Button 2 link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Slider",
+      "blocks": [
+        { "type": "slide", "settings": { "eyebrow": "NEW ARRIVAL", "headline": "Keep Them<br>Hydrated & Happy", "subheadline": "Ultra-quiet 2.5L smart fountain with triple filtration", "btn1_text": "SHOP NOW →", "btn1_url": "/products/smart-pet-water-fountain", "btn2_text": "", "overlay_opacity": 45 } },
+        { "type": "slide", "settings": { "eyebrow": "VET RECOMMENDED", "headline": "Sleep Like<br>a Champion", "subheadline": "4-inch memory foam designed for joint & hip relief", "btn1_text": "SHOP BEDS →", "btn1_url": "/products/orthopedic-memory-foam-dog-bed", "btn2_text": "See Reviews", "overlay_opacity": 35 } },
+        { "type": "slide", "settings": { "eyebrow": "BESTSELLER", "headline": "Calm Their<br>Every Fear", "subheadline": "Gentle pressure wrap for thunder, fireworks & separation anxiety", "btn1_text": "SHOP CALMING →", "btn1_url": "/products/calming-anxiety-wrap-for-dogs", "btn2_text": "Learn More", "overlay_opacity": 40 } },
+        { "type": "slide", "settings": { "eyebrow": "TRENDING", "headline": "Move Better,<br>Live Longer", "subheadline": "Glucosamine & chondroitin chews for healthy joints & mobility", "btn1_text": "SHOP SUPPLEMENTS →", "btn1_url": "/products/hip-joint-supplement-chews", "btn2_text": "Read Reviews", "overlay_opacity": 35 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

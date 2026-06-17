@@ -1,0 +1,150 @@
+{%- assign product = product -%}
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+
+<section class="pv-product pv-section" id="pv-product-{{ product.id }}" {{ section.shopify_attributes }}>
+  <div class="pv-container">
+    <div class="pv-product__layout">
+
+      <!-- Gallery -->
+      <div class="pv-product__gallery" id="pv-gallery-{{ product.id }}">
+        <div class="pv-product__gallery-main">
+          {%- for image in product.images -%}
+            <div class="pv-product__gallery-slide{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}">
+              <img src="{{ image | image_url: width: 900 }}"
+                   srcset="{{ image | image_url: width: 600 }} 600w, {{ image | image_url: width: 900 }} 900w"
+                   alt="{{ image.alt | escape }}"
+                   width="900" height="900"
+                   loading="{{ forloop.first | iif: 'eager', 'lazy' }}"
+                   class="pv-product__gallery-img">
+            </div>
+          {%- else -%}
+            <div class="pv-product__gallery-slide is-active">
+              {{ 'product-1' | placeholder_svg_tag: 'pv-product__gallery-img' }}
+            </div>
+          {%- endfor -%}
+        </div>
+        {%- if product.images.size > 1 -%}
+          <div class="pv-product__gallery-thumbs">
+            {%- for image in product.images limit: 6 -%}
+              <button class="pv-product__gallery-thumb{% if forloop.first %} is-active{% endif %}"
+                      data-target="{{ forloop.index0 }}"
+                      aria-label="View image {{ forloop.index }}">
+                <img src="{{ image | image_url: width: 120 }}" alt="" width="120" height="120" loading="lazy">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Info -->
+      <div class="pv-product__info">
+        <nav class="pv-breadcrumb" aria-label="breadcrumb">
+          <a href="/">Home</a> /
+          {%- if product.collections.first -%}
+            <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a> /
+          {%- endif -%}
+          <span>{{ product.title }}</span>
+        </nav>
+
+        {%- if product.vendor != blank -%}
+          <p class="pv-product__vendor">{{ product.vendor }}</p>
+        {%- endif -%}
+
+        <h1 class="pv-product__title">{{ product.title }}</h1>
+
+        <!-- Rating placeholder -->
+        <div class="pv-product__rating">
+          <span class="pv-stars">★★★★★</span>
+          <span class="pv-product__rating-text">4.9 ({{ product.metafields.reviews.rating_count | default: '247' }} reviews)</span>
+        </div>
+
+        <!-- Price -->
+        <div class="pv-product__price" id="pv-price-{{ product.id }}">
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <s class="pv-product__compare">{{ current_variant.compare_at_price | money }}</s>
+          {%- endif -%}
+          <span class="pv-product__current">{{ current_variant.price | money }}</span>
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            {%- assign pct = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price -%}
+            <span class="pv-product__sale-badge">Save {{ pct }}%</span>
+          {%- endif -%}
+        </div>
+
+        <!-- Variants -->
+        {%- unless product.has_only_default_variant -%}
+          <div class="pv-product__variants">
+            {%- for option in product.options_with_values -%}
+              <div class="pv-product__option">
+                <label class="pv-product__option-label">{{ option.name }}</label>
+                <div class="pv-product__option-values">
+                  {%- for value in option.values -%}
+                    <button class="pv-product__option-btn{% if option.selected_value == value %} is-selected{% endif %}"
+                            data-option-name="{{ option.name | escape }}"
+                            data-option-value="{{ value | escape }}">
+                      {{ value }}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
+
+        <!-- Quantity + ATC -->
+        <div class="pv-product__atc-row">
+          <div class="pv-qty">
+            <button class="pv-qty__btn" data-action="minus" aria-label="Decrease quantity">−</button>
+            <input class="pv-qty__input" type="number" name="quantity" value="1" min="1" max="99" aria-label="Quantity">
+            <button class="pv-qty__btn" data-action="plus" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="pv-btn pv-btn--primary pv-btn--atc"
+                  id="pv-atc-{{ product.id }}"
+                  data-product-id="{{ product.id }}"
+                  data-variant-id="{{ current_variant.id }}"
+                  {%- unless current_variant.available -%}disabled{%- endunless -%}>
+            {%- if current_variant.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+          </button>
+        </div>
+
+        <!-- Trust signals -->
+        <ul class="pv-product__trust">
+          <li>🚚 Free shipping on orders over $49</li>
+          <li>🔄 30-day hassle-free returns</li>
+          <li>🐾 Vet-approved formula</li>
+        </ul>
+
+        <!-- Description tabs -->
+        <div class="pv-product__tabs">
+          <div class="pv-product__tab-nav">
+            <button class="pv-product__tab-btn is-active" data-tab="description">Description</button>
+            <button class="pv-product__tab-btn" data-tab="details">Details</button>
+            <button class="pv-product__tab-btn" data-tab="shipping">Shipping</button>
+          </div>
+          <div class="pv-product__tab-content is-active" data-tab-panel="description">
+            {{ product.description }}
+          </div>
+          <div class="pv-product__tab-content" data-tab-panel="details">
+            <ul class="pv-product__details-list">
+              {%- for tag in product.tags -%}
+                {%- if tag contains 'detail:' -%}
+                  <li>{{ tag | remove: 'detail:' }}</li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+          <div class="pv-product__tab-content" data-tab-panel="shipping">
+            <p>Free standard shipping on all US orders over $49. Orders ship within 1–2 business days. Expedited options available at checkout.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Main",
+  "settings": []
+}
+{% endschema %}

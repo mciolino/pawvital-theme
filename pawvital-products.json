@@ -1,0 +1,77 @@
+{
+  "products": [
+    {
+      "title": "Smart Pet Water Fountain",
+      "handle": "smart-pet-water-fountain",
+      "vendor": "PawVital",
+      "product_type": "Hydration",
+      "tags": ["hydration", "bestseller", "detail:Ultra-quiet motor (<40dB)", "detail:2.5L large capacity", "detail:Triple-layer filtration", "detail:BPA-free food-grade plastic", "detail:LED water level indicator", "detail:Easy-clean removable parts"],
+      "price": "4900",
+      "compare_at_price": "6900",
+      "collections": ["all", "best-sellers", "hydration"],
+      "seo": {
+        "title": "Smart Pet Water Fountain — Silent 2.5L Triple Filtration | PawVital",
+        "description": "Keep your dog or cat hydrated 24/7 with PawVital's ultra-quiet smart fountain. Triple-layer filtration, 2.5L capacity, BPA-free. Free shipping over $49."
+      },
+      "body_html": "<h2>Fresh Water, Every Sip — 24/7.</h2><p>Most pets don't drink enough water. Running water changes that. The PawVital Smart Pet Water Fountain uses a whisper-quiet pump and triple-stage filtration to deliver clean, oxygenated water your pet will actually drink.</p><ul><li>🔇 <strong>Ultra-quiet motor</strong> — under 40dB, won't disturb sleep</li><li>💧 <strong>2.5L large reservoir</strong> — ideal for dogs and multi-pet households</li><li>🧹 <strong>Triple-layer filtration</strong> — carbon + cotton + ion exchange</li><li>✅ <strong>BPA-free food-grade plastic</strong> — safe for daily use</li><li>💡 <strong>LED water level indicator</strong> — always know when to refill</li><li>🧽 <strong>Fully disassembles</strong> for easy dishwasher cleaning</li></ul><h3>Why Hydration Matters</h3><p>Dehydration in dogs can cause lethargy, kidney strain, and poor coat health. A running water source encourages up to 70% more daily intake compared to a still bowl.</p><h3>In the Box</h3><p>Fountain unit · Filter (x3) · USB power cable · Cleaning brush · User guide</p>",
+      "variants": [
+        { "option1": "Standard", "price": "4900", "compare_at_price": "6900", "sku": "PV-WF-001", "inventory_quantity": 50, "requires_shipping": true, "weight": 680 }
+      ]
+    },
+    {
+      "title": "Orthopedic Memory Foam Dog Bed",
+      "handle": "orthopedic-memory-foam-dog-bed",
+      "vendor": "PawVital",
+      "product_type": "Sleep & Rest",
+      "tags": ["sleep", "bestseller", "vet-recommended", "detail:4-inch memory foam core", "detail:Egg-crate orthopedic base", "detail:Non-slip waterproof bottom", "detail:Machine-washable sherpa cover", "detail:Available in 3 sizes", "detail:CertiPUR-US certified foam"],
+      "collections": ["all", "best-sellers", "sleep"],
+      "seo": {
+        "title": "Orthopedic Memory Foam Dog Bed — Vet-Recommended Joint Support | PawVital",
+        "description": "Give your dog the sleep they deserve. PawVital's 4-inch orthopedic memory foam bed relieves joint pain and improves rest for dogs of all sizes. Vet-recommended."
+      },
+      "body_html": "<h2>Deep, Restorative Sleep — Every Night.</h2><p>Dogs sleep 12–14 hours a day. What they sleep on matters as much as how long. PawVital's Orthopedic Memory Foam Bed is designed with vet input to support hips, joints, and spine — especially in senior dogs, large breeds, and dogs with arthritis.</p><ul><li>🛏️ <strong>4-inch memory foam core</strong> — distributes weight evenly, zero pressure points</li><li>🦴 <strong>Egg-crate orthopedic base</strong> — additional joint cushioning and airflow</li><li>🧺 <strong>Machine-washable sherpa cover</strong> — soft, warm, and hygienic</li><li>💧 <strong>Waterproof non-slip base</strong> — stays in place on hardwood or tile</li><li>✅ <strong>CertiPUR-US certified foam</strong> — no harmful chemicals</li></ul><h3>Sizes</h3><table><tr><th>Size</th><th>Dimensions</th><th>Best for</th></tr><tr><td>Medium</td><td>30\" × 24\"</td><td>Up to 40 lbs</td></tr><tr><td>Large</td><td>40\" × 30\"</td><td>Up to 80 lbs</td></tr><tr><td>XL</td><td>50\" × 36\"</td><td>80+ lbs</td></tr></table><h3>What Pet Parents Say</h3><blockquote>\"My 10-year-old golden sleeps through the night now. Game changer.\" — Sarah M., Verified Buyer</blockquote>",
+      "variants": [
+        { "option1": "Medium", "price": "6900", "compare_at_price": "8900", "sku": "PV-BED-M", "inventory_quantity": 30, "requires_shipping": true, "weight": 1800 },
+        { "option1": "Large",  "price": "7900", "compare_at_price": "9900", "sku": "PV-BED-L", "inventory_quantity": 25, "requires_shipping": true, "weight": 2400 },
+        { "option1": "XL",     "price": "8900", "compare_at_price": "11900", "sku": "PV-BED-XL", "inventory_quantity": 20, "requires_shipping": true, "weight": 3200 }
+      ]
+    },
+    {
+      "title": "Calming Anxiety Wrap for Dogs",
+      "handle": "calming-anxiety-wrap-for-dogs",
+      "vendor": "PawVital",
+      "product_type": "Calming",
+      "tags": ["calming", "bestseller", "detail:Gentle constant pressure therapy", "detail:Veterinarian-recommended technique", "detail:Adjustable wrap fits all breeds", "detail:Machine washable", "detail:Works for thunder, fireworks, travel, separation", "detail:Drug-free and side-effect-free"],
+      "collections": ["all", "best-sellers", "calming"],
+      "seo": {
+        "title": "Calming Anxiety Wrap for Dogs — Drug-Free Thunder & Stress Relief | PawVital",
+        "description": "Soothe your dog's anxiety naturally. PawVital's calming wrap uses gentle pressure therapy to calm nerves during thunder, fireworks, travel, and separation. Drug-free."
+      },
+      "body_html": "<h2>Calm in Every Storm. Naturally.</h2><p>Over 40% of dogs suffer from noise anxiety. Fireworks, thunder, car rides, vet visits, or being alone — it shows up as trembling, panting, destructive behavior, or worse. The PawVital Calming Anxiety Wrap uses gentle, constant-pressure therapy (the same principle as a weighted blanket) to activate your dog's parasympathetic nervous system and reduce cortisol.</p><ul><li>🤗 <strong>Gentle pressure therapy</strong> — drug-free, immediate calming effect</li><li>⚡ <strong>Works within minutes</strong> — no waiting for a pill to kick in</li><li>🔧 <strong>Adjustable fit</strong> — velcro straps fit XS to XL breeds</li><li>🧺 <strong>Machine washable</strong> — hygienic and easy to maintain</li><li>🐕 <strong>Trusted by 10,000+ dog parents</strong> — verified by real reviews</li></ul><h3>When to Use It</h3><ul><li>Thunderstorms and fireworks</li><li>Separation anxiety</li><li>Car rides and travel</li><li>Vet visits</li><li>Introducing new pets or environments</li></ul><h3>Sizing Guide</h3><table><tr><th>Size</th><th>Chest girth</th></tr><tr><td>XS</td><td>13–17\"</td></tr><tr><td>S</td><td>17–22\"</td></tr><tr><td>M</td><td>22–27\"</td></tr><tr><td>L</td><td>27–32\"</td></tr><tr><td>XL</td><td>32–40\"</td></tr></table><blockquote>\"Zero anxiety during storms now. I can't believe it was this simple.\" — James T., Verified Buyer</blockquote>",
+      "variants": [
+        { "option1": "XS", "price": "3900", "compare_at_price": "4900", "sku": "PV-CW-XS", "inventory_quantity": 40 },
+        { "option1": "S",  "price": "3900", "compare_at_price": "4900", "sku": "PV-CW-S",  "inventory_quantity": 40 },
+        { "option1": "M",  "price": "3900", "compare_at_price": "4900", "sku": "PV-CW-M",  "inventory_quantity": 35 },
+        { "option1": "L",  "price": "3900", "compare_at_price": "4900", "sku": "PV-CW-L",  "inventory_quantity": 30 },
+        { "option1": "XL", "price": "3900", "compare_at_price": "4900", "sku": "PV-CW-XL", "inventory_quantity": 25 }
+      ]
+    },
+    {
+      "title": "Hip & Joint Supplement Chews",
+      "handle": "hip-joint-supplement-chews",
+      "vendor": "PawVital",
+      "product_type": "Supplements",
+      "tags": ["supplements", "trending", "vet-approved", "new", "detail:Glucosamine 500mg per chew", "detail:Chondroitin 400mg per chew", "detail:MSM for inflammation support", "detail:Omega-3 for coat and joint health", "detail:Soft chicken-flavored chew", "detail:60 chews per bag (2-month supply)"],
+      "collections": ["all", "best-sellers", "supplements"],
+      "seo": {
+        "title": "Hip & Joint Supplement Chews for Dogs — Glucosamine & Chondroitin | PawVital",
+        "description": "Support your dog's joints and mobility with PawVital's vet-formulated chews. Glucosamine, chondroitin, MSM, and Omega-3 in one soft, chicken-flavored treat. 60 chews."
+      },
+      "body_html": "<h2>Move Better. Live Longer. Feel Great.</h2><p>Joint stiffness, limping, reluctance to climb stairs, slower walks — these are signs your dog's joints need support. PawVital Hip & Joint Supplement Chews deliver a vet-formulated blend of the most researched joint-support compounds in one tasty daily treat.</p><ul><li>💊 <strong>Glucosamine 500mg</strong> — rebuilds cartilage, reduces joint friction</li><li>💊 <strong>Chondroitin 400mg</strong> — retains joint fluid, slows cartilage breakdown</li><li>🔥 <strong>MSM (Methylsulfonylmethane)</strong> — natural anti-inflammatory</li><li>🐟 <strong>Omega-3 fatty acids</strong> — supports coat, skin, and joint lubrication</li><li>🍗 <strong>Soft chicken-flavored chew</strong> — dogs think it's a treat, not a supplement</li><li>📦 <strong>60 chews per bag</strong> — 2-month supply for dogs under 50 lbs</li></ul><h3>Dosage</h3><table><tr><th>Dog weight</th><th>Daily dose</th></tr><tr><td>Under 25 lbs</td><td>1 chew/day</td></tr><tr><td>25–75 lbs</td><td>2 chews/day</td></tr><tr><td>75+ lbs</td><td>3 chews/day</td></tr></table><h3>When to Start</h3><p>You can start at any age — prevention is just as important as treatment. Most pet parents see visible improvement in mobility and energy within 4–6 weeks.</p><blockquote>\"My 9-year-old lab is playing fetch again. I'd given up hope.\" — Patricia K., Verified Buyer</blockquote>",
+      "variants": [
+        { "option1": "1 Bag (60 chews)", "price": "3400", "compare_at_price": "4500", "sku": "PV-JS-1", "inventory_quantity": 80 },
+        { "option1": "3 Bags (Save 15%)", "price": "8600", "compare_at_price": "13500", "sku": "PV-JS-3", "inventory_quantity": 50 }
+      ]
+    }
+  ]
+}

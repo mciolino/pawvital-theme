@@ -1,0 +1,88 @@
+<header class="pv-header{% if section.settings.sticky %} pv-header--sticky{% endif %}" id="pv-header">
+  <div class="pv-header__inner pv-container">
+
+    <!-- Logo -->
+    <a href="{{ routes.root_url }}" class="pv-header__logo" aria-label="{{ shop.name }}">
+      {%- if section.settings.logo != blank -%}
+        <img src="{{ section.settings.logo | image_url: width: 180 }}"
+             alt="{{ shop.name }}"
+             width="180" height="48" loading="eager">
+      {%- else -%}
+        <span class="pv-header__logo-text">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+
+    <!-- Nav -->
+    <nav class="pv-nav" aria-label="Main navigation">
+      <ul class="pv-nav__list">
+        {%- for link in section.settings.menu.links -%}
+          <li class="pv-nav__item{% if link.links.size > 0 %} pv-nav__item--has-dropdown{% endif %}">
+            <a href="{{ link.url }}" class="pv-nav__link{% if link.active %} pv-nav__link--active{% endif %}">
+              {{ link.title }}
+              {%- if link.links.size > 0 -%}<span class="pv-nav__chevron" aria-hidden="true">&#8964;</span>{%- endif -%}
+            </a>
+            {%- if link.links.size > 0 -%}
+              <ul class="pv-nav__dropdown">
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}" class="pv-nav__dropdown-link">{{ child.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <!-- Utility icons -->
+    <div class="pv-header__utils">
+      <a href="{{ routes.search_url }}" class="pv-header__icon" aria-label="Search">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </a>
+      <a href="{{ routes.account_url }}" class="pv-header__icon" aria-label="Account">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+      <a href="{{ routes.cart_url }}" class="pv-header__icon pv-header__cart" aria-label="Cart ({{ cart.item_count }} items)">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        {%- if cart.item_count > 0 -%}
+          <span class="pv-cart-badge">{{ cart.item_count }}</span>
+        {%- endif -%}
+      </a>
+      <button class="pv-hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="pv-mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile nav -->
+  <div class="pv-mobile-nav" id="pv-mobile-nav" aria-hidden="true">
+    <ul class="pv-mobile-nav__list">
+      {%- for link in section.settings.menu.links -%}
+        <li><a href="{{ link.url }}" class="pv-mobile-nav__link">{{ link.title }}</a></li>
+        {%- if link.links.size > 0 -%}
+          {%- for child in link.links -%}
+            <li><a href="{{ child.url }}" class="pv-mobile-nav__link pv-mobile-nav__link--child">{{ child.title }}</a></li>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  <!-- Announcement bar -->
+  {%- if section.settings.announcement_text != blank -%}
+    <div class="pv-announcement">
+      <p>{{ section.settings.announcement_text }}</p>
+    </div>
+  {%- endif -%}
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo image" },
+    { "type": "link_list", "id": "menu", "default": "main-menu", "label": "Navigation menu" },
+    { "type": "checkbox", "id": "sticky", "default": true, "label": "Sticky header" },
+    { "type": "text", "id": "announcement_text", "default": "Free shipping on orders over $49 🐾", "label": "Announcement bar text" }
+  ]
+}
+{% endschema %}

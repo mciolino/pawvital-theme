@@ -1,0 +1,126 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide1": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "NEW ARRIVAL",
+            "headline": "Keep Them<br>Hydrated & Happy",
+            "subheadline": "Ultra-quiet 2.5L smart fountain with triple filtration",
+            "btn1_text": "SHOP NOW →",
+            "btn1_url": "/products/smart-pet-water-fountain",
+            "btn2_text": "",
+            "overlay_opacity": 45
+          }
+        },
+        "slide2": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "VET RECOMMENDED",
+            "headline": "Sleep Like<br>a Champion",
+            "subheadline": "4-inch memory foam designed for joint & hip relief",
+            "btn1_text": "SHOP BEDS →",
+            "btn1_url": "/products/orthopedic-memory-foam-dog-bed",
+            "btn2_text": "See Reviews",
+            "overlay_opacity": 35
+          }
+        },
+        "slide3": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "BESTSELLER",
+            "headline": "Calm Their<br>Every Fear",
+            "subheadline": "Gentle pressure wrap for thunder, fireworks & separation anxiety",
+            "btn1_text": "SHOP CALMING →",
+            "btn1_url": "/products/calming-anxiety-wrap-for-dogs",
+            "btn2_text": "Learn More",
+            "overlay_opacity": 40
+          }
+        },
+        "slide4": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "TRENDING",
+            "headline": "Move Better,<br>Live Longer",
+            "subheadline": "Glucosamine & chondroitin chews for healthy joints & mobility",
+            "btn1_text": "SHOP SUPPLEMENTS →",
+            "btn1_url": "/products/hip-joint-supplement-chews",
+            "btn2_text": "Read Reviews",
+            "overlay_opacity": 35
+          }
+        }
+      },
+      "block_order": ["slide1", "slide2", "slide3", "slide4"],
+      "settings": {
+        "autoplay": true,
+        "autoplay_speed": 7,
+        "transition": "fade"
+      }
+    },
+    "trust_bar": {
+      "type": "trust-bar",
+      "blocks": {
+        "t1": { "type": "item", "settings": { "icon": "🚚", "title": "Free Shipping", "subtitle": "On orders over $49" } },
+        "t2": { "type": "item", "settings": { "icon": "🐾", "title": "Vet-Approved", "subtitle": "All products tested" } },
+        "t3": { "type": "item", "settings": { "icon": "⭐", "title": "10,000+ Happy Pets", "subtitle": "Verified reviews" } },
+        "t4": { "type": "item", "settings": { "icon": "🔄", "title": "30-Day Returns", "subtitle": "Risk-free guarantee" } },
+        "t5": { "type": "item", "settings": { "icon": "💬", "title": "24/7 Support", "subtitle": "Real pet lovers" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4", "t5"],
+      "settings": {}
+    },
+    "category_grid": {
+      "type": "category-grid",
+      "blocks": {
+        "c1": { "type": "category", "settings": { "title": "Hydration", "subtitle": "Smart fountains", "link": "/collections/hydration" } },
+        "c2": { "type": "category", "settings": { "title": "Sleep & Rest", "subtitle": "Orthopedic beds", "link": "/collections/sleep" } },
+        "c3": { "type": "category", "settings": { "title": "Calming", "subtitle": "Anxiety relief", "link": "/collections/calming" } },
+        "c4": { "type": "category", "settings": { "title": "Supplements", "subtitle": "Daily wellness", "link": "/collections/supplements" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"],
+      "settings": { "title": "Shop by Need" }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Our Best Sellers",
+        "subtitle": "Trusted by 10,000+ pet parents",
+        "products_to_show": 4,
+        "show_view_all": true
+      }
+    },
+    "social_proof": {
+      "type": "social-proof-slider",
+      "blocks": {
+        "r1": { "type": "testimonial", "settings": { "quote": "Game changer for my senior dog. He sleeps through the night now.", "author": "Sarah M., Verified Buyer", "product": "Orthopedic Dog Bed", "btn_text": "Shop Dog Beds $69", "btn_url": "/products/orthopedic-memory-foam-dog-bed" } },
+        "r2": { "type": "testimonial", "settings": { "quote": "Zero anxiety during storms now. My rescue pup is finally calm.", "author": "James T., Verified Buyer", "product": "Calming Anxiety Wrap", "btn_text": "Shop Calming $39", "btn_url": "/products/calming-anxiety-wrap-for-dogs" } },
+        "r3": { "type": "testimonial", "settings": { "quote": "The fountain was so easy to set up and my dog drinks so much more water now.", "author": "Maya R., Verified Buyer", "product": "Smart Fountain", "btn_text": "Shop Fountain $49", "btn_url": "/products/smart-pet-water-fountain" } }
+      },
+      "block_order": ["r1", "r2", "r3"],
+      "settings": { "title": "What Pet Parents Are Saying" }
+    },
+    "promo_banner": {
+      "type": "promo-banner",
+      "settings": {
+        "eyebrow": "LIMITED TIME",
+        "headline": "Bundle & Save 15%.",
+        "subheadline": "Mix any 3 PawVital products — discount auto-applied at checkout.",
+        "btn1_text": "Build My Bundle",
+        "btn1_url": "/collections/bundles",
+        "btn2_text": "View All Deals",
+        "btn2_url": "/collections/all",
+        "overlay_opacity": 42
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust_bar",
+    "category_grid",
+    "featured_collection",
+    "social_proof",
+    "promo_banner"
+  ]
+}

@@ -1,0 +1,66 @@
+{%- assign compare = product.compare_at_price_min -%}
+{%- assign current = product.price_min -%}
+{%- assign on_sale = false -%}
+{%- if compare > current -%}{%- assign on_sale = true -%}{%- endif -%}
+
+<div class="pv-product-card">
+  <a href="{{ product.url }}" class="pv-product-card__img-link" tabindex="-1" aria-hidden="true">
+    <div class="pv-product-card__img-wrap">
+      {%- if product.featured_image -%}
+        <img src="{{ product.featured_image | image_url: width: 600 }}"
+             alt="{{ product.featured_image.alt | escape }}"
+             width="600" height="600" loading="lazy"
+             class="pv-product-card__img">
+        {%- if product.images[1] -%}
+          <img src="{{ product.images[1] | image_url: width: 600 }}"
+               alt="{{ product.images[1].alt | escape }}"
+               width="600" height="600" loading="lazy"
+               class="pv-product-card__img pv-product-card__img--hover">
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'pv-product-card__img pv-product-card__img--placeholder' }}
+      {%- endif -%}
+
+      {%- if on_sale -%}
+        {%- assign pct = compare | minus: current | times: 100 | divided_by: compare -%}
+        <span class="pv-product-card__badge pv-product-card__badge--sale">Save {{ pct }}%</span>
+      {%- elsif product.tags contains 'new' -%}
+        <span class="pv-product-card__badge pv-product-card__badge--new">New</span>
+      {%- elsif product.tags contains 'bestseller' -%}
+        <span class="pv-product-card__badge pv-product-card__badge--best">Best Seller</span>
+      {%- endif -%}
+    </div>
+  </a>
+
+  <div class="pv-product-card__info">
+    {%- if product.vendor != blank -%}
+      <p class="pv-product-card__vendor">{{ product.vendor }}</p>
+    {%- endif -%}
+    <h3 class="pv-product-card__title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+
+    {%- if product.metafields.reviews.rating.value != blank -%}
+      <div class="pv-product-card__rating" aria-label="{{ product.metafields.reviews.rating.value }} out of 5">
+        <span class="pv-stars-mini">★★★★★</span>
+        <span class="pv-product-card__rating-count">({{ product.metafields.reviews.rating_count }})</span>
+      </div>
+    {%- endif -%}
+
+    <div class="pv-product-card__price">
+      {%- if on_sale -%}
+        <s class="pv-product-card__compare">{{ compare | money }}</s>
+      {%- endif -%}
+      <span class="pv-product-card__current{% if on_sale %} pv-product-card__current--sale{% endif %}">
+        {{ current | money }}
+      </span>
+    </div>
+
+    <button class="pv-btn pv-btn--add pv-btn--sm"
+            data-product-id="{{ product.id }}"
+            data-variant-id="{{ product.first_available_variant.id }}"
+            aria-label="Add {{ product.title }} to cart">
+      Add to Cart
+    </button>
+  </div>
+</div>

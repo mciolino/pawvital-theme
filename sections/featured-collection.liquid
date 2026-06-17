@@ -1,0 +1,49 @@
+{%- assign col = section.settings.collection -%}
+{%- assign products = col.products | default: empty -%}
+
+<section class="pv-featured-col pv-section" {{ section.shopify_attributes }}>
+  <div class="pv-container">
+    <div class="pv-section-header">
+      <h2 class="pv-section-title">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="pv-section-subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="pv-product-grid">
+      {%- for product in col.products limit: section.settings.products_to_show -%}
+        {%- render 'product-card', product: product -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <div class="pv-product-card pv-product-card--placeholder">
+            {{ 'product-' | append: i | placeholder_svg_tag: 'pv-product-card__placeholder-img' }}
+            <div class="pv-product-card__info">
+              <p class="pv-product-card__title">Sample Product {{ i }}</p>
+              <p class="pv-product-card__price">$49.00</p>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.show_view_all and col != blank -%}
+      <div class="pv-section-footer">
+        <a href="{{ col.url }}" class="pv-btn pv-btn--outline">View All {{ col.title }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    { "type": "text", "id": "title", "default": "Our Best Sellers", "label": "Section title" },
+    { "type": "text", "id": "subtitle", "default": "Trusted by 10,000+ pet parents", "label": "Subtitle" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "products_to_show", "min": 2, "max": 8, "step": 1, "default": 4, "label": "Products to show" },
+    { "type": "checkbox", "id": "show_view_all", "default": true, "label": "Show 'View all' button" }
+  ],
+  "presets": [{ "name": "Featured Collection" }]
+}
+{% endschema %}
